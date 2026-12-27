@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Oaxaca · Rachel Batra</title>
+  <meta name="description" content="A paper on the gender wage gap in India, using household survey data from 2005 and 2011–12.">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
 </head>
@@ -33,46 +34,43 @@
       <p class="rail-foot">© <span id="year"></span> Rachel Batra</p>
     </aside>
     <main class="stage">
-      <div class="prose-inner">
-      <p class="kicker">Research</p>
+      <article class="prose-inner">
       <h1>Oaxaca</h1>
-      <p class="lede">The paper is titled <em>Oaxaca’s Double-Edged Sword</em>. Gender wage discrimination in India. St. Stephen’s, with Arz Taneja. A modified Mincer wage function, then Blinder–Oaxaca on IHDS-I and IHDS-II, endowments versus coefficients, urban versus rural.</p>
-      <img class="hero-img" src="../images/oaxaca.jpg" alt="">
-
+      <p class="lede">Why do women in India earn less than men? This paper measures how much of the gap comes from differences in things like education and experience, and how much remains when those are accounted for.</p>
+      <figure>
+        <img src="../images/oaxaca-chart.jpg" alt="Density plot of log hourly wages. Women’s wages cluster lower than men’s">
+        <figcaption>Hourly wages by gender, on a log scale. Women’s wages bunch towards the lower end.</figcaption>
+      </figure>
       <table class="facts">
-        <tr><th>With</th><td>Arz Taneja</td></tr>
-        <tr><th>Data</th><td>IHDS-I (2005) and IHDS-II (2011–12)</td></tr>
-        <tr><th>Method</th><td>Modified Mincer · Blinder–Oaxaca</td></tr>
-        <tr><th>Code</th><td>Stata 17. Licensed microdata stays off the public repo.</td></tr>
+        <tr><th scope="row">Paper</th><td><em>Oaxaca’s Double-Edged Sword</em>, St. Stephen’s College</td></tr>
+        <tr><th scope="row">With</th><td>Arz Taneja</td></tr>
+        <tr><th scope="row">Data</th><td>India Human Development Survey, 2005 and 2011–12</td></tr>
+        <tr><th scope="row">Method</th><td>Mincer wage equations and a Blinder–Oaxaca decomposition, in Stata</td></tr>
       </table>
+      <h2>What we found</h2>
+      <p>The wage gap narrowed between the two surveys, but less of it could be explained. In 2005, 46% of the gap came from differences in education, experience, assets and family circumstances. By 2011 that had fallen to 34%.</p>
+      <table class="facts data">
+        <thead><tr><td></td><th scope="col">2005</th><th scope="col">2011</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Wage gap (log points)</th><td>0.65</td><td>0.50</td></tr>
+        <tr><th scope="row">Share explained, all India</th><td>46%</td><td>34%</td></tr>
+        <tr><th scope="row">Share explained, urban</th><td>43%</td><td>33%</td></tr>
+        <tr><th scope="row">Share explained, rural</th><td>28%</td><td>16.5%</td></tr>
+        </tbody>
+      </table>
+      <p>In villages, the measured differences explain very little. Most of the remaining gap comes from the same characteristics earning men more than women. Marriage is one example: in cities in 2011, it went with wages about 15% higher for men and about 1% higher for women.</p>
+      <p>Women were also much less likely to be in paid or family work at all. In 2011, 51.8% of men worked by the survey’s definition, against 24.9% of women. Among those who reported wages, men averaged ₹31 an hour and women ₹19.</p>
 
-      <h2>The question</h2>
-      <p>The usual story blames the gender wage gap on employer bias and stops there. The paper asks how much of the gap is what men and women bring (education, experience, assets, children, household education, marriage) and how much is the same traits paying differently, and whether that split looks the same in a city and in a village.</p>
-      <p>It sits in labour economics (J16, J24, J31, J71) and in the newer work on culture and economic outcomes. India is the case: policies have moved, the gap has not gone away.</p>
+      <h2>How it works</h2>
+      <p>We estimated separate wage equations for urban men, urban women, rural men and rural women. The Blinder–Oaxaca method then asks what women would earn if they had men’s characteristics, and what they would earn if theirs were rewarded the way men’s are. Comparing the answers splits the gap into an explained part and an unexplained part.</p>
+      <p>The unexplained part is often read as discrimination. It can also include anything the survey didn’t measure, so it isn’t a direct count of employer bias.</p>
+      <p>The wage analysis covers 48,319 people in 2005 and 53,283 in 2011.</p>
 
-      <h2>What is in the data</h2>
-      <p>IHDS is a household survey. The wage work uses people with a valid hourly wage and complete covariates. 2011: 53,283 people. 2005: 48,319. Tables on who is in the survey and who works use the full person file, no wage filter.</p>
-      <p>Six regressors, linear experience, currently married only. No elderly term, no experience squared. That is the specification that matches the printed tables. The “more than 240 hours” work rule is IHDS work codes 3 and 4, not a filter on hours.</p>
-      <p>In 2011, 51.8% of men and 24.9% of women do any work by that definition. The male surplus is largest in non-agricultural labour and salaried work. Animal care is the exception. Conditional on reporting the variable, men average 1,022 hours and ₹31 an hour; women 316 hours and ₹19.</p>
-
-      <h2>How the gap is split</h2>
-      <p>Four Mincer equations: urban men, urban women, rural men, rural women. On a log wage, a coefficient is an approximate percent. Urban women’s education in 2011 is 0.07. about 7% more per extra year of school, holding the rest fixed. Marriage is +0.15 for urban men and +0.01 for urban women.</p>
-      <p>Oaxaca then asks: of the male–female gap in mean log wages, how much is men having more education and assets (endowments), and how much is the same traits paying more for men (coefficients)?</p>
-      <ul>
-        <li><strong>R</strong>: mean log wage, men minus women</li>
-        <li><strong>E</strong>: if women had men’s characteristics and women’s returns</li>
-        <li><strong>C</strong>: if women kept their characteristics and were paid men’s returns</li>
-        <li><strong>I</strong>: both differences at once</li>
-      </ul>
-      <p>E + C + I equals R. Percent explained is E / R.</p>
-
-      <h2>What the numbers say</h2>
-      <p class="pull">In 2011 the all-India gap is 0.50 log points. About 34% is endowments. Most of it is coefficients.</p>
-      <p>Urban explained share: 33%. Rural: 16.5%. The unexplained share is thicker in the village. In 2005 the all-India gap was larger, 0.65. and more of it was endowments (46%). Urban 43%, rural 28%.</p>
-      <p>Those are the printed Table 7 rounds. The public repo recomputes every exhibit from local microdata so the numbers can be re-run, not just cited. Licensed IHDS files are not stored there.</p>
-      <p><a class="btn" href="https://github.com/rachelbatra032-design/oaxaca-gender-wage-india">View the repository</a></p>
-      <p class="tags">Stata · IHDS · Oaxaca–Blinder · gender · wages</p>
-      </div>
+      <h2>Check the numbers</h2>
+      <p>The code to reproduce every table and figure is on GitHub. The survey data is licensed, so you’ll need your own copy to run it.</p>
+      <p><a class="btn" href="https://github.com/rachelbatra032-design/oaxaca-gender-wage-india">See the code</a></p>
+      <p class="next"><a href="externalities.html">Next: Internalising Externalities</a></p>
+      </article>
     </main>
   </div>
   <script src="../script.js"></script>

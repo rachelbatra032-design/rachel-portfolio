@@ -34,13 +34,12 @@
     </aside>
     <main class="stage">
       <div class="prose-inner gate">
-        <p class="kicker">Locked case study</p>
-        <h1>Enter the password</h1>
-        <p>This writeup is gated. Ask for the password if you should have it.</p>
+        <h1>This case study needs a password</h1>
+        <p>If you’d like to read it, <a href="https://www.linkedin.com/in/rachel-batra">message me on LinkedIn</a>.</p>
         <form id="unlock-form">
           <label for="password">Password</label>
           <input id="password" name="password" type="password" autocomplete="current-password" required>
-          <p id="unlock-error" class="err" hidden>That password is wrong.</p>
+          <p id="unlock-error" class="err" hidden>That password didn’t work. Please try again.</p>
           <button type="submit">Open</button>
         </form>
       </div>

@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Help Pulse · Rachel Batra</title>
+  <meta name="description" content="Triage rules and a dashboard for reader feedback on Salesforce Revenue Cloud help articles.">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
 </head>
@@ -33,50 +34,50 @@
       <p class="rail-foot">© <span id="year"></span> Rachel Batra</p>
     </aside>
     <main class="stage">
-      <div class="prose-inner">
-      <p class="kicker">Systems I built</p>
+      <article class="prose-inner">
       <h1>Help Pulse</h1>
-      <p class="lede">Triage for Help and Training Article Votes on Salesforce Revenue Cloud. Written rules, a shared dashboard, and a public demo that runs on mock data only.</p>
-      <img class="hero-img" src="../images/help-pulse.jpg" alt="HTAV triage dashboard: open records, buckets by priority, and a Fix First list">
-
+      <p class="lede">A triage system for the feedback readers leave on Salesforce help articles. I wrote the rules and built the dashboard. About 200 people at Salesforce use it.</p>
+      <figure>
+        <img src="../images/help-pulse.jpg" alt="Help Pulse dashboard showing 44 open records, a grid of issue type by priority, and a Fix First list">
+        <figcaption>The public demo, with fictional records.</figcaption>
+      </figure>
       <table class="facts">
-        <tr><th>Role</th><td>Wrote the triage rules and built the dashboard</td></tr>
-        <tr><th>Inside Salesforce</th><td>Shipped. About 200 people use it. Processing time down about 70 percent. Six to eight weeks of writer time back each release.</td></tr>
-        <tr><th>Public demo</th><td>Same shape. Forty-four fictional records. No live customer text.</td></tr>
-        <tr><th>Stack</th><td>Python, one HTML file, no npm</td></tr>
+        <tr><th scope="row">Role</th><td>Wrote the triage rules, built the dashboard</td></tr>
+        <tr><th scope="row">Results</th><td>Processing time down about 70%. Six to eight weeks of writer time saved each release.</td></tr>
+        <tr><th scope="row">Built with</th><td>Python and a single HTML file</td></tr>
       </table>
+      <h2>The problem</h2>
+      <p>When a reader marks a Revenue Cloud help article as unhelpful, the vote and any comment land in the CRM. Writers used to open these one at a time, in the order they arrived. The same broken link could be reported three times. A complaint with nothing to fix sat next to a report of a wrong percentage, and nothing told the writer which to deal with first.</p>
 
-      <h2>01. The pile</h2>
-      <p>Revenue Cloud help articles collect unhelpful votes and free-text comments. Each one is an HTAV: a Help and Training Article Vote. Before this, a writer opened the CRM and read them in order. The same broken See Also link showed up three times. A rant with no locatable ask sat next to a wrong percentage. Nothing told you what to do first.</p>
-      <p>Help Pulse is the name on the public demo. At work it is the HTAV pass: a monthly export, a set of written calls, then a dashboard the team can share instead of a private spreadsheet.</p>
+      <h2>The rules</h2>
+      <p>Each piece of feedback gets three decisions, in this order:</p>
+      <ol>
+        <li><strong>Should we act on it?</strong> Yes, no, or we need more information.</li>
+        <li><strong>What kind of problem is it?</strong> A broken link, incorrect information, missing information, unclear writing, or something that belongs with another team.</li>
+        <li><strong>How urgent is it?</strong> P0 to P3.</li>
+      </ol>
+      <p>For problems with the article itself, someone opens the live page and checks the claim before it counts. An angry comment that names a real error is treated like any other report of that error.</p>
+      <p>Priority depends on what the mistake does to the reader:</p>
+      <table class="facts">
+        <tr><th scope="row">P0</th><td>Security, exposed customer data or legal risk. A person has to confirm it.</td></tr>
+        <tr><th scope="row">P1</th><td>Wrong information that sends the reader the wrong way.</td></tr>
+        <tr><th scope="row">P2</th><td>A missing detail that blocks a setup, or a P3 issue reported ten or more times.</td></tr>
+        <tr><th scope="row">P3</th><td>Wording, ordering, screenshots that are too small.</td></tr>
+      </table>
+      <p>I settled the rules on a labelled batch of 83 records, so that two people looking at the same comment would reach the same decision.</p>
 
-      <h2>02. The three questions</h2>
-      <p>Every open record has to answer three things, in this order.</p>
-      <ul>
-        <li>Should we act? Actionable, non-actionable, or needs more information.</li>
-        <li>What kind of fix? Broken link, incorrect info, missing info, unclear, or route it elsewhere.</li>
-        <li>How urgent, if we act? P0 to P3. P0 never writes itself.</li>
-      </ul>
-      <p>The buckets came down to five. Confusing and vague folded into unclear. Product bugs, support how-tos, and “please make this a PDF” all route elsewhere. Reading the article cannot prove that the product is broken.</p>
+      <h2>The dashboard</h2>
+      <p>The dashboard replaced private spreadsheets with one shared view. It shows issue type against priority, a list of what to fix first, and duplicate reports grouped together so that ten votes about one link become one work item. Every original comment stays attached.</p>
+      <p>AI does the first sort and a person reviews it. It can’t close a record, file a work item or publish a change by itself.</p>
 
-      <h2>03. How a pass actually runs</h2>
-      <p>Closed records stay out. Each open row gets a provisional bucket from the feedback itself. Then, for the four content buckets, someone has to open the live article and check the claim. If the page says what the customer said it said, the row is actionable. If the page already contradicts it, the row is not. If the page will not load, the call stays flagged as unverified. Route-elsewhere skips that check on purpose.</p>
-      <p>Priority is a ladder, not a vibe. A wrong number that sends the reader the wrong way is P1. A missing value that blocks a setup is P2. Wording, order, tiny screenshots: P3. Internal reporters floor an actionable item at P1. If a P3 clusters to ten or more of the same issue, it steps to P2. Security, customer-data exposure, or legal risk in the doc is P0, and it does not land in the file until a person says yes in the chat.</p>
-      <p>The rules were settled on a labeled batch of 83 records so two people would make the same call the next month, instead of re-arguing each row.</p>
-      <p class="pull">AI drafts the pass. A person reviews it. Nothing auto-closes. Nothing files a work item on its own. Nothing publishes.</p>
-
-      <h2>04. What the dashboard is for</h2>
-      <p>The written rules are useless if the queue still lives in one person’s head. The dashboard is one HTML file: a heatmap of bucket against priority, a Fix First list, duplicate clusters, an article drawer, and a work-item template. One cluster is one work item. Every member vote stays visible so you can see the pile, not only the ticket.</p>
-      <p>Tone does not change the call. If the feedback names a real, fixable problem, it is actionable. The note is restated without the heat. The customer’s words stay in the source column.</p>
-
-      <h2>05. What you can open</h2>
-      <p>The public repo is a clean copy of that shape. Forty-four mock records map to nine stub articles baked into <code>index.html</code>. IDs look like <code>HTAV-1000001</code>. Help URLs stay on <code>help.example.com</code>. Feedback links go to <code>example.com</code>. A verify script fails the build if a real host or a live ID slips in. The feedback form is off on purpose.</p>
+      <h2>Try it</h2>
+      <p>The public version has the same structure, with 44 made-up records and no customer data.</p>
       <p>
-        <a class="btn" href="https://rachelbatra032-design.github.io/help-pulse-triage-dashboard/">Open the live dashboard</a>
-        <a class="btn" href="https://github.com/rachelbatra032-design/help-pulse-triage-dashboard">Source</a>
+        <a class="btn" href="https://rachelbatra032-design.github.io/help-pulse-triage-dashboard/">Open the dashboard</a>
+        <a class="btn" href="https://github.com/rachelbatra032-design/help-pulse-triage-dashboard">See the code</a>
       </p>
-      <p class="tags">HTAV · Revenue Cloud · Python · static HTML · mock data</p>
-      </div>
+      <p class="next"><a href="pcm-agent.html">Next: Agentforce Catalog</a></p>
+      </article>
     </main>
   </div>
   <script src="../script.js"></script>

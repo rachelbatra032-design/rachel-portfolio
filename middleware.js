@@ -2,7 +2,11 @@ export const config = {
   matcher: [
     "/work/pcm-agent",
     "/work/pcm-agent.html",
-    "/images/pcm-agent-full.mp4"
+    "/images/pcm-agent-full.mp4",
+    "/images/pcm-still-attributes.jpg",
+    "/images/pcm-still-bundle.jpg",
+    "/images/pcm-still-rules.jpg",
+    "/images/pcm-still-catalog.jpg"
   ]
 };
 
